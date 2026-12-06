@@ -2,12 +2,12 @@
 
 **An entanglement trace law for the mimetic potential, and a second-law test against DESI DR2**
 
-![python](https://img.shields.io/badge/python-3.9%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![tests](https://img.shields.io/badge/tests-4%20passing-brightgreen)
+![python](https://img.shields.io/badge/python-3.9%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![tests](https://img.shields.io/badge/tests-4%20passing-brightgreen) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24894299.svg)](https://doi.org/10.5281/zenodo.24894299)
 ![data](https://img.shields.io/badge/data-DESI%20DR2%20%7C%20Pantheon%2B%20%7C%20Planck-orange)
 
-Codes for the paper by H. Hertault (2026). Companion of
+Codes for the paper by H. Hertault (2026), archived on Zenodo: [doi:10.5281/zenodo.24894299](https://doi.org/10.5281/zenodo.24894299). Companion of
 [The dark clock](https://doi.org/10.5281/zenodo.24877864) ([code](https://github.com/hugohertault/dark-clock)) and of
-[The conformal mode as the trace sector](https://github.com/hugohertault/conformal-trace-equilibrium).
+[The conformal mode as the trace sector](https://doi.org/10.5281/zenodo.24891030) ([code](https://github.com/hugohertault/conformal-trace-equilibrium)).
 
 📄 **Paper:** [`paper/dark_clock_closure.pdf`](paper/dark_clock_closure.pdf) (source [`paper/dark_clock_closure.tex`](paper/dark_clock_closure.tex))
 
@@ -67,6 +67,18 @@ python make_figures.py
 | Location of violations | z = 0.80 (+0.04 −0.03) | `02/analyse.py` |
 | I increasing today | 100 % of samples | `02/analyse.py` |
 | w0wa extrapolated: maximum of I | z ≈ −0.04 | `01` |
+
+## Citation
+
+```bibtex
+@misc{Hertault2026closure,
+  author = {Hertault, Hugo},
+  title  = {Closing the dark clock: an entanglement trace law for the mimetic potential, and a second-law test against DESI DR2},
+  year   = {2026},
+  doi    = {10.5281/zenodo.24894299},
+  url    = {https://doi.org/10.5281/zenodo.24894299}
+}
+```
 
 ## Licence
 
