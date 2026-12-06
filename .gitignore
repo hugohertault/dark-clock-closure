@@ -1,0 +1,11 @@
+data/*.txt
+data/*.dat
+data/*.cov
+__pycache__/
+*.egg-info/
+logs/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+results/second_law_chain.npz

@@ -1,0 +1,316 @@
+%% Closing the dark clock.
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\tcbset{colback=blue!3!white,colframe=blue!45!black,fonttitle=\bfseries,boxrule=0.6pt,arc=1mm,left=6pt,right=6pt}
+\graphicspath{{./}{../figures/}}
+\emergencystretch=3em
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\repo}{\url{https://github.com/hugohertault/dark-clock-closure}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Tr}{T^{\mu}{}_{\mu}}
+\newcommand{\wt}{w_{\rm tot}}
+
+\begin{document}
+\thispagestyle{empty}
+{\noindent\LARGE\bfseries Closing the dark clock: an entanglement trace law for the mimetic potential, and a second-law test against DESI DR2\par}\vspace{1.1em}
+{\noindent\large Hugo Hertault\par}\vspace{0.3em}
+{\noindent\small\itshape Independent researcher\par}\vspace{1.2em}
+{\let\thefootnote\relax\footnotetext{\scriptsize E-mail: hugohertault@yahoo.fr}}
+
+\noindent\textbf{Abstract.}
+In the dark clock, the mimetic conformal mode of the metric, the trace of Einstein's equations no longer constrains the
+geometry: it fixes the density of a pressureless dust, and the potential $V(\varphi)=V(t)$ remains a free function of
+cosmic time. A companion paper derives, from the stationarity of the modular free energy of causal diamonds under
+dilatations, a trace law $(D-2)S_{\rm ent}=\tfrac{2\pi\ell V}{D+1}(-\Tr)$. We combine the two. On the Hubble diamond the trace
+law reads $I=(1-3\wt)/10$, where $I$ is the entanglement saturation of the horizon, and it closes the dark clock:
+$V(t)=[10I\rho_{\rm tot}-\rho_b-\varepsilon]/4$. The mimetic metric $g=P\tilde g$ and the trace law $e^{2\sigma}=I$
+correspond exactly, $P=I$; the absence of a phantom phase, $\varepsilon\ge0$, is the bound $I\le2/5$; and radiation drops out,
+$I\to0$, which accounts for the failure of mimetic early dark energy. The trace law does not predict $\Lambda$: it replaces
+the free function $V(t)$ by the free function $I(t)$, and a constant $I$ gives $\Lambda\propto H^2$, which is excluded. It
+becomes testable with a second law, $\dd I/\dd t\ge0$, equivalent to a total equation of state that never increases.
+Against DESI DR2 BAO, Pantheon+ and Planck distance priors, with a free dark-energy density at four spline nodes, the law
+costs $\Delta\chi^2=0.12$ and holds for $49\%$ of the posterior on $0<z<2$. Its violations are concentrated at
+$z\simeq0.8$, where the reconstructed mimetic potential peaks, and are small (median relative drop of $I$ below $1\%$).
+Today $I$ increases in every sample. The law predicts that the thawing of dark energy suggested by DESI stops now, a
+statement about the slope of $\wt$ at $z<0.3$. All codes are public.
+
+\vspace{0.6em}
+\noindent\textbf{Keywords:} mimetic gravity, conformal mode, entanglement entropy, dark energy, DESI, second law
+\vspace{1.0em}\hrule\vspace{1.4em}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+
+The dark clock~\cite{darkclock} is the mimetic field $\varphi$~\cite{CM2013,CMV2014}, defined by
+$g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi=-1$, read as the conformal mode of the metric promoted to a physical
+variable. Its Lagrange multiplier behaves as cold dark matter and its potential $V(\varphi)$ as dynamical dark energy; the
+energy exchange between the two reproduces the DESI DR2 expansion history~\cite{DESI2025} without a phantom instability.
+The price is that, since $\varphi=t$, any $V(\varphi)$ is any function $V(t)$: the model accommodates every late history
+and predicts none without a potential chosen in advance~\cite{darkclock}.
+
+A companion paper~\cite{paperI} studies the same direction of the metric from the side of entanglement. The direction left
+free by thermodynamic derivations of Einstein's equation is the trace, that is the zero mode of the conformal factor, and
+requiring the modular free energy of a causal diamond to be stationary under dilatations gives the trace law
+\begin{equation}
+(D-2)\,S_{\rm ent}=\frac{2\pi\ell V}{D+1}\,\bigl(-\Tr\bigr),
+\label{eq:law}
+\end{equation}
+where $S_{\rm ent}$ is the area-law entanglement entropy of a diamond of radius $\ell$ and volume $V$.
+
+The two constructions act on the same sector. In the dark clock the trace equation is used up by the dust; Eq.~\eqref{eq:law}
+is a law for the trace. This paper combines them and asks what follows, and whether anything can be tested now.
+
+\begin{tcolorbox}[title=Main results]
+\begin{enumerate}
+\item On the Hubble diamond, $I=(1-3\wt)/10$, and the dark clock is closed by
+$V(t)=[10\,I(t)\rho_{\rm tot}-\rho_b-\varepsilon]/4$.
+\item Dictionary: $P=e^{2\sigma}=I$; no phantom $\Leftrightarrow I\le2/5$; radiation era $I=0$, matter era $I=1/10$.
+\item No prediction of $\Lambda$ by itself: $V(t)$ free becomes $I(t)$ free; constant $I$ gives $\Lambda\propto H^2$ (excluded).
+\item Second law $\dd I/\dd t\ge0$: free of cost ($\Delta\chi^2=0.12$), satisfied by $49\%$ of the posterior, with
+violations at $z\simeq0.8$ only; it predicts that the DESI thawing stops now.
+\end{enumerate}
+\end{tcolorbox}
+
+%=====================================================================
+\section{The trace sector of the dark clock}
+\label{sec:dc}
+%=====================================================================
+
+The action is
+\begin{equation}
+S=\int\dd^4x\sqrt{-g}\,\Bigl[\frac{R}{16\pi G}+\lambda\bigl(g^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi+1\bigr)-V(\varphi)\Bigr]+S_{\rm m}.
+\end{equation}
+Writing $g_{\mu\nu}=P\,\tilde g_{\mu\nu}$ with $P=-\tilde g^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi$ makes the theory
+invariant under Weyl rescalings of $\tilde g$: the conformal factor of the physical metric is carried by $\varphi$, and
+$P=e^{2\sigma}$~\cite{CM2013,Golovnev2014,Barvinsky2014}. The trace of the field equations no longer constrains the
+geometry; it determines the constraint force $\varepsilon=-2\lambda$, a dust with four-velocity
+$u_\mu=-\partial_\mu\varphi$. On a homogeneous background the mimetic fluid has
+\begin{equation}
+\rho=\varepsilon+V,\qquad p=-V,\qquad \dot\varepsilon+3H\varepsilon=-\dot V,
+\label{eq:mim}
+\end{equation}
+so that its trace is $-\Tr=\varepsilon+4V$. Matter and dark energy are one field that exchanges energy between its two
+regimes, and the history of $V(t)$ is free~\cite{darkclock}.
+
+%=====================================================================
+\section{The trace law on the Hubble diamond}
+\label{sec:closure}
+%=====================================================================
+
+Take the diamond of radius $\ell=1/H$ in four dimensions, and write $S_{\rm ent}=I\,A/4G$, with $I$ the entanglement
+saturation of the horizon. With Friedmann's equation $H^2=8\pi G\rho/3$, Eq.~\eqref{eq:law} becomes
+\begin{equation}
+I=\frac{4\pi}{15}\,G\ell^2\,(-\Tr)=\frac{\rho-3p}{10\,\rho}=\frac{1-3\wt}{10}
+\label{eq:I}
+\end{equation}
+(\code{derivations/d01}). The saturation is a function of the trace only.
+
+\begin{proposition}[Closure]
+\label{prop:closure}
+With baryons, radiation and the mimetic fluid~\eqref{eq:mim}, the trace law fixes the potential:
+\begin{equation}
+V(t)=\frac{10\,I(t)\,\rho_{\rm tot}(t)-\rho_b(t)-\varepsilon(t)}{4}.
+\label{eq:V}
+\end{equation}
+Together with Eq.~\eqref{eq:mim} and Friedmann's equation, the system is closed once $I(t)$ is given.
+\end{proposition}
+\begin{proof}
+$-(\Tr)_{\rm tot}=\rho_b+\varepsilon+4V$, since radiation is traceless; insert in $10I\rho_{\rm tot}=-(\Tr)_{\rm tot}$.
+\end{proof}
+
+The free function of the dark clock is replaced by a quantity with a microscopic meaning: the fraction of the
+Bekenstein--Hawking entropy of the horizon carried by entanglement.
+
+\paragraph{Dictionary.} The relation of paper~I for the conformal mode, $e^{2\sigma}=I$, reads in mimetic variables
+\begin{equation}
+P=-\tilde g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi=I .
+\end{equation}
+The norm of the clock in the reference metric is the entanglement saturation. The exponent matters: a relation
+$e^{4\sigma}=I$ would give $P=I^{1/2}$. One caveat: in pure mimetic gravity $\tilde g$ is a Weyl gauge, and the
+identification has content only if the reference metric has a physical meaning, here the equilibrium diamond of
+paper~I.
+
+\paragraph{Consistency with known properties of the dark clock.}
+\begin{itemize}
+\item \emph{No phantom.} The dark clock has $\varepsilon\ge0$, hence $\wt\ge-1$, which is $I\le2/5$, the de Sitter value.
+The bound on the saturation and the absence of a phantom phase are the same condition.
+\item \emph{Radiation.} It does not enter the trace, and $I\to0$ in the radiation era. The trace law supplies no vacuum
+energy early on, which agrees with the failure of mimetic early dark energy~\cite{darkclock}.
+\item \emph{Dark degeneracy.} Equation~\eqref{eq:V} constrains only the total trace $\varepsilon+4V$, not its split between
+dust and potential. The degeneracy between dark matter and dark energy~\cite{Kunz2009} is not lifted.
+\end{itemize}
+
+%=====================================================================
+\section{What the data require}
+\label{sec:data}
+%=====================================================================
+
+Table~\ref{tab:I} gives $I(z)$ for the reference $\Lambda$CDM and $w_0w_a$ fits of the dark-clock likelihood
+(\code{analyses/01\_trace\_law}). The saturation grows from $0.076$ at recombination (where radiation still contributes) to
+$1/10$ in the matter era and to $0.31$ ($\Lambda$CDM) or $0.28$ ($w_0w_a$) today, and tends to $2/5$ in a de Sitter future.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccccccccc}
+\toprule
+$z$ & 1100 & 10 & 2 & 1 & 0.79 & 0.5 & 0.2 & 0 & $-0.5$\\
+\midrule
+$I$ ($\Lambda$CDM) & 0.076 & 0.100 & 0.123 & 0.167 & 0.185 & 0.221 & 0.271 & 0.309 & 0.384\\
+$I$ ($w_0w_a$) & 0.076 & 0.100 & 0.122 & 0.173 & 0.193 & 0.228 & 0.263 & 0.275 & 0.177\\
+\bottomrule
+\end{tabular}
+\caption{Saturation of the Hubble diamond, Eq.~\eqref{eq:I}, for the reference fits. Negative $z$: extrapolation into the
+future.}
+\label{tab:I}
+\end{table}
+
+\paragraph{No prediction of $\Lambda$ by itself.} If $I$ were constant, Eq.~\eqref{eq:I} would fix $\wt$ and the vacuum energy
+would track $H^2$, $\rho_\Lambda\propto\rho_{\rm tot}$, in every era. This is the mean-field version of Sorkin's everpresent
+$\Lambda$~\cite{Ahmed2004}, which DESI DR2, Pantheon+ and Planck exclude by $\Delta\chi^2>10^5$~\cite{darkclock}. A viable
+history requires $I(t)$ to rise from $0.1$ to $0.3$ around $z\sim1$. The coincidence problem is moved into $I(t)$, in line
+with the structural no-go of Ref.~\cite{darkclock}: the trace law trades the free function $V(t)$ for the free function
+$I(t)$, and is predictive only together with a law for $I$.
+
+%=====================================================================
+\section{A second law, and its test}
+\label{sec:second}
+%=====================================================================
+
+\begin{conjecture}[Second law of saturation]
+The entanglement saturation of the Hubble diamond does not decrease: $\dd I/\dd t\ge0$. By Eq.~\eqref{eq:I}, this is
+equivalent to $\dd\wt/\dd t\le0$: the total equation of state never increases.
+\end{conjecture}
+
+The motivation is the generalised second law, but the conjecture does not follow from it: the generalised entropy is
+non-decreasing, while $I$ is a ratio of two entropies. We treat it as a hypothesis and test it.
+
+\paragraph{Model.} The dark-energy density is free: $\ln(\rho_{\rm DE}/\rho_{\rm DE,0})$ is a cubic spline in $\ln a$
+through four free nodes at $z=0.5,1,1.5,2.5$, natural at $z=0$, with zero slope at $z=2.5$ and constant beyond. Because the
+dark clock reproduces any late history~\cite{darkclock}, this is also the general dark clock. The spline makes $w_{\rm DE}$
+continuous, which is necessary to test a condition on $\dd I/\dd t$: with a piecewise-linear interpolation, $w$ jumps at the
+nodes and no history is monotone.
+
+\paragraph{Data and sampling.} DESI DR2 BAO~\cite{DESI2025}, Pantheon+ with $z>0.01$~\cite{Brout2022} and the Planck 2018
+distance priors~\cite{ChenHuangWang2019}, exactly as in Ref.~\cite{darkclock}; the pipeline gives $\chi^2=1422.03$ for
+$\Lambda$CDM. Flat priors $h\in(0.5,0.9)$, $\omega_c\in(0.06,0.18)$, node ratios in $(0.01,6)$. Sampling with
+\code{emcee}~\cite{emcee}, 40 walkers and 3000 steps, 8000 samples after burn-in, autocorrelation times of 55--61 steps
+(\code{analyses/02\_second\_law}). Monotonicity is tested on 301 points in $0\le z\le3$ with a tolerance of $10^{-4}$.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lc}
+\toprule
+Quantity & Value\\
+\midrule
+$\chi^2_{\min}$, free model ($\Lambda$CDM: 1422.03) & 1410.03\\
+$\chi^2_{\min}$ with the second law satisfied on $0<z<2$ & 1410.15 ($\Delta\chi^2=0.12$)\\
+posterior fraction satisfying the law on $0<z<2$ & 0.49\\
+location of violations (16/50/84\%) & $z=0.77/0.80/0.84$\\
+relative drop of $I$ on $z<2$ (50/84/95\%) & 0.8\% / 11\% / 18\%\\
+$I$ today & $0.295\pm0.011$\\
+$\dd I/\dd z$ at $z=0$ & $-0.17\pm0.02$ ($I$ increasing in 100\% of samples)\\
+$I(0.5)-I(1)$ & $0.013^{+0.026}_{-0.028}$\\
+\bottomrule
+\end{tabular}
+\caption{Second-law test. On $0<z<3$ the fraction falls to $0.40$; the additional violations sit at $z\simeq2.4$, at the
+matching point of the spline, and are an artefact of the parametrisation.}
+\label{tab:second}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{fig1_saturation.pdf}
+\caption{Saturation $I=(1-3\wt)/10$ of the Hubble diamond. Bands: posterior of the free (spline) model, which is also the
+general dark clock. Lines: $\Lambda$CDM and $w_0w_a$ best fits, extrapolated into the future (dashed). The second law requires
+$I$ to increase from left to right.}
+\label{fig:I}
+\end{figure}
+
+\paragraph{Results.} Table~\ref{tab:second} and Fig.~\ref{fig:I}. The law costs nothing: the best fit with the law satisfied
+is within $\Delta\chi^2=0.12$ of the unconstrained best fit, and the improvement over $\Lambda$CDM ($\Delta\chi^2\simeq-12$) is
+obtained without violating it. Half of the posterior satisfies it. The violations are not spread over redshift: they sit at
+$z\simeq0.8$, where the mimetic reconstruction of DESI has the maximum of $V$, that is the reversal of the energy flow from
+dust to potential~\cite{darkclock}. They are small; for half of the samples the drop of $I$ is below $1\%$. The data
+describe a plateau of $I$ between $z=0.5$ and $1$, compatible with zero slope. The ratio between the posterior and prior
+fractions of monotone histories, about $600$, reflects mainly the fact that a flat prior on four nodes produces strongly
+oscillating histories; it is not a Bayes factor for the law and we do not use it.
+
+\paragraph{Reading.} The second law is compatible with current data and is not tested by them at a significant level. Two
+features make it falsifiable. (i) A genuine dip of $I$ at $z\simeq0.8$ in DESI DR3 or Euclid would refute it, whereas a
+plateau would not. (ii) Today $I$ increases in every sample, but the $w_0w_a$ fit extrapolated into the future reaches its
+maximum at $z\simeq-0.04$ and then decreases (Fig.~\ref{fig:I}). The law forbids this: the thawing of dark energy suggested
+by DESI must stop now. Since this concerns the future, distances cannot test it directly; it constrains the slope
+$\dd\wt/\dd z\ge0$ at $z<0.3$, which low-redshift supernovae (ZTF, LSST) will measure.
+
+%=====================================================================
+\section{Discussion}
+\label{sec:discussion}
+%=====================================================================
+
+\paragraph{What the combination brings.} A physical reading of the free potential of the dark clock; the exact
+correspondence $P=e^{2\sigma}=I$; the identity between the absence of a phantom phase and the bound $I\le2/5$; the
+decoupling of radiation; and a falsifiable condition once a second law is assumed.
+
+\paragraph{What it does not bring.} The scale of $\Lambda$. A constant saturation reproduces the excluded mean-field Sorkin
+model, and a saturation that rises from $0.1$ to $0.3$ near $z\sim1$ encodes the coincidence rather than explaining it.
+The missing ingredient is a microscopic computation of $I$ for the Hubble diamond: the entanglement of the fields of the
+Standard Model relative to $A/4G$.
+
+\paragraph{Relation to holographic equipartition.} Padmanabhan's equipartition~\cite{Padmanabhan2012} drives the expansion
+by the difference between surface and bulk degrees of freedom, with the bulk counted by the Komar energy
+$\propto\rho+3p$. The trace law involves $\rho-3p$. The two prescriptions differ for every component except radiation, which
+is invisible to the trace and maximal for Komar, and they can be told apart.
+
+%=====================================================================
+\section{Conclusion}
+%=====================================================================
+
+The dark clock leaves its trace sector to a free potential; the entanglement equilibrium of causal diamonds supplies a law
+for the trace. Together they form a closed system in which the potential is fixed by the entanglement saturation of the
+horizon, $V=[10I\rho_{\rm tot}-\rho_b-\varepsilon]/4$, with $I=(1-3\wt)/10$. The closure does not predict the cosmological
+constant; it relocates the question into the history of $I$. A second law for $I$ costs nothing against DESI DR2, Pantheon+
+and Planck, is violated only in a narrow window around $z\simeq0.8$, and predicts that the present thawing of dark energy
+stops. The next steps are a one-parameter physical law for $I(t)$ fitted in the closed dark clock, and a microscopic
+estimate of the entanglement saturation of the horizon.
+
+\section*{Declarations}
+\paragraph{Funding} No funding was received for this work.
+\paragraph{Conflict of interest} The author declares no conflict of interest.
+\paragraph{Data availability} This work uses only public data: DESI DR2 BAO measurements~\cite{DESI2025}, the Pantheon+
+compilation~\cite{Brout2022} and the Planck 2018 distance priors~\cite{ChenHuangWang2019}.
+\paragraph{Code availability} The likelihood, the closure, the Monte Carlo test, the results and the figure are available at
+\repo~\cite{repo} under the MIT licence.
+
+\begin{thebibliography}{99}
+\bibitem{darkclock} H. Hertault, \emph{The dark clock: the mimetic conformal mode as a unified dark sector}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24877864}{doi:10.5281/zenodo.24877864}.
+\bibitem{paperI} H. Hertault, \emph{The conformal mode as the trace sector: an entanglement-equilibrium principle for the cosmological constant} (2026), \url{https://github.com/hugohertault/conformal-trace-equilibrium}.
+\bibitem{CM2013} A.~H. Chamseddine and V. Mukhanov, \emph{Mimetic dark matter}, JHEP 11 (2013) 135 [arXiv:1308.5410].
+\bibitem{CMV2014} A.~H. Chamseddine, V. Mukhanov and A. Vikman, \emph{Cosmology with mimetic matter}, JCAP 06 (2014) 017 [arXiv:1403.3961].
+\bibitem{Golovnev2014} A. Golovnev, \emph{On the recently proposed mimetic dark matter}, Phys. Lett. B 728 (2014) 39 [arXiv:1310.2790].
+\bibitem{Barvinsky2014} A.~O. Barvinsky, \emph{Dark matter as a ghost free conformal extension of Einstein theory}, arXiv:1311.3111.
+\bibitem{Kunz2009} M. Kunz, \emph{The dark degeneracy: on the number and nature of dark components}, Phys. Rev. D 80 (2009) 123001 [astro-ph/0702615].
+\bibitem{Ahmed2004} M. Ahmed, S. Dodelson, P.~B. Greene and R. Sorkin, \emph{Everpresent $\Lambda$}, Phys. Rev. D 69 (2004) 103523 [astro-ph/0209274].
+\bibitem{DESI2025} DESI collaboration, \emph{DESI DR2 results II: measurements of baryon acoustic oscillations and cosmological constraints}, arXiv:2503.14738.
+\bibitem{Brout2022} D. Brout et al., \emph{The Pantheon+ analysis: cosmological constraints}, Astrophys. J. 938 (2022) 110 [arXiv:2202.04077].
+\bibitem{ChenHuangWang2019} L. Chen, Q.-G. Huang and K. Wang, \emph{Distance priors from Planck final release}, JCAP 02 (2019) 028 [arXiv:1808.05724].
+\bibitem{emcee} D. Foreman-Mackey, D.~W. Hogg, D. Lang and J. Goodman, \emph{emcee: the MCMC hammer}, Publ. Astron. Soc. Pac. 125 (2013) 306 [arXiv:1202.3665].
+\bibitem{Padmanabhan2012} T. Padmanabhan, \emph{Emergence and expansion of cosmic space as due to the quest for holographic equipartition}, arXiv:1206.4916.
+\bibitem{repo} H. Hertault, \emph{dark-clock-closure: codes for the closure of the dark clock}, \repo{} (2026).
+\end{thebibliography}
+\end{document}
