@@ -84,3 +84,7 @@ python make_figures.py
 
 MIT. Data: DESI DR2 (CobayaSampler/bao_data), Pantheon+ (PantheonPlusSH0ES/DataRelease), CMB priors of Chen, Huang & Wang
 (2019).
+
+## Acknowledgements
+
+The codes and derivations of this repository were developed with the assistance of Claude (Anthropic). The author is responsible for the content.
